@@ -1,0 +1,35 @@
+name: Zappy CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-valgrind:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: dependencies
+      run: sudo apt-get update && sudo apt-get install -y build-essential valgrind g++
+
+    - name: Build server
+      run: make zappy_server
+
+    - name: Build AI
+      run: make zappy_ai
+    
+    - name: Check executables
+      run: |
+        if [[ -x ./zappy_server && -x ./zappy_ai ]]; then
+          echo "✅ Executables found and are executable.";
+        else
+          echo "❌ Executables not found or not executable!";
+          exit 1;
+        fi
+
+    - name: Clean workspace
+      run: make fclean

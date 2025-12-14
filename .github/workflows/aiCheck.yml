@@ -1,0 +1,23 @@
+name: Zappy AI CI
+
+on:
+  push:
+    branches: [ "ai" ]
+  pull_request:
+    branches: [ "ai" ]
+
+jobs:
+  build-zappy-ai:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: sudo apt-get update && sudo apt-get install -y build-essential g++
+
+    - name: Build zappy_ai only
+      run: make zappy_ai
+
+    - name: Run zappy_ai
+      run: ./zappy_ai --help
